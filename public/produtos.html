@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos | Código na Prática Store</title>
+  <meta name="description" content="Explore todos os projetos, templates e códigos disponíveis na loja Código na Prática.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">💻</span>
+        <div class="logo-text">
+          <strong>Código na Prática</strong>
+          <small>Projetos, códigos e ferramentas prontas para você.</small>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="produtos.html" class="nav-link active">Produtos</a>
+        <a href="categorias.html" class="nav-link">Categorias</a>
+        <a href="index.html#como-funciona" class="nav-link">Como funciona</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="index.html#contato" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="O que você está procurando?">
+          <button class="search-btn" id="searchBtn">🔍</button>
+        </div>
+        <a href="carrinho.html" class="cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title" id="pageTitle">Todos os produtos</h1>
+      <p class="page-subtitle" id="productCount">Carregando...</p>
+
+      <div class="filters-bar">
+        <select id="filterLevel">
+          <option value="">Todos os níveis</option>
+          <option value="Iniciante">Iniciante</option>
+          <option value="Intermediário">Intermediário</option>
+          <option value="Avançado">Avançado</option>
+        </select>
+        <select id="filterSort">
+          <option value="">Ordenar por</option>
+          <option value="name">Nome</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Código na Prática Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setupProductFilters();
+      renderProductsPage();
+    });
+  </script>
+</body>
+</html>
