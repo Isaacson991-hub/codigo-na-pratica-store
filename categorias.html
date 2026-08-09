@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias | Código na Prática Store</title>
+  <meta name="description" content="Navegue por categorias de projetos de programação e tecnologia.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">💻</span>
+        <div class="logo-text">
+          <strong>Código na Prática</strong>
+          <small>Projetos, códigos e ferramentas prontas para você.</small>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">Início</a>
+        <a href="produtos.html" class="nav-link">Produtos</a>
+        <a href="categorias.html" class="nav-link active">Categorias</a>
+        <a href="index.html#como-funciona" class="nav-link">Como funciona</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="index.html#contato" class="nav-link">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a href="carrinho.html" class="cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="page-title">Categorias</h1>
+      <p class="page-subtitle">Escolha a área que você quer explorar.</p>
+      <div class="categories-grid" id="allCategories" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Código na Prática Store. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('allCategories');
+      if (grid) {
+        grid.innerHTML = CATEGORIES.map(c => {
+          const count = PRODUCTS.filter(p => p.category === c.id).length;
+          return `
+            <a href="produtos.html?categoria=${c.id}" class="category-card">
+              <span class="icon">${c.icon}</span>
+              <h3>${c.name}</h3>
+              <span>${count} produto${count !== 1 ? 's' : ''}</span>
+            </a>
+          `;
+        }).join('');
+      }
+    });
+  </script>
+</body>
+</html>

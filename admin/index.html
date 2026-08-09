@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin | Código na Prática Store</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .login-box {
+      max-width: 400px;
+      margin: 100px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .login-box h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .login-box p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <!-- Tela de login (simulada) -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <h1>🔐 Painel Administrativo</h1>
+      <p>Código na Prática Store</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="adminEmail" value="admin@codigonapratica.store" required>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="adminPass" value="admin123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+        <p style="margin-top:16px;font-size:0.8rem;color:var(--text-dim)">
+          <!-- CONFIG: Em produção use autenticação real com JWT + hash bcrypt no backend.
+               Credenciais demo: admin@codigonapratica.store / admin123 -->
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="adminApp" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <div class="logo">
+        <span class="logo-icon">💻</span>
+        <strong>Admin</strong>
+      </div>
+      <nav class="admin-nav">
+        <a href="#" class="active" data-section="dashboard">📊 Dashboard</a>
+        <a href="#" data-section="products">📦 Produtos</a>
+        <a href="#" data-section="orders">🧾 Pedidos</a>
+        <a href="#" data-section="customers">👥 Clientes</a>
+        <a href="#" data-section="coupons">🏷️ Cupons</a>
+        <a href="#" data-section="settings">⚙️ Configurações</a>
+        <a href="../index.html">← Voltar à loja</a>
+        <a href="#" id="logoutBtn" style="color:var(--danger)">Sair</a>
+      </nav>
+    </aside>
+
+    <main class="admin-content">
+      <!-- Dashboard -->
+      <section id="section-dashboard">
+        <div class="admin-header">
+          <h1>Dashboard</h1>
+        </div>
+        <div class="dashboard-cards">
+          <div class="dash-card">
+            <div class="label">Vendas (mês)</div>
+            <div class="value">R$ 4.280</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">Pedidos</div>
+            <div class="value">87</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">Produtos</div>
+            <div class="value" id="dashProducts">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="label">Clientes</div>
+            <div class="value">64</div>
+          </div>
+        </div>
+        <h2 style="margin-bottom:16px">Pedidos recentes (demo)</h2>
+        <table class="admin-table">
+          <thead>
+            <tr><th>ID</th><th>Cliente</th><th>Produto</th><th>Valor</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#1042</td><td>ana@email.com</td><td>Sistema de Loja</td><td>R$ 19,90</td><td style="color:var(--success)">Pago</td></tr>
+            <tr><td>#1041</td><td>joao@email.com</td><td>Landing SaaS</td><td>R$ 14,90</td><td style="color:var(--success)">Pago</td></tr>
+            <tr><td>#1040</td><td>maria@email.com</td><td>Bot Discord</td><td>R$ 24,90</td><td style="color:var(--warning)">Pendente</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Products -->
+      <section id="section-products" class="hidden">
+        <div class="admin-header">
+          <h1>Produtos</h1>
+          <button class="btn btn-primary" id="btnAddProduct">+ Adicionar produto</button>
+        </div>
+        <table class="admin-table" id="productsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Promo</th>
+              <th>Badge</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <!-- Form modal simulado -->
+        <div id="productForm" class="hidden" style="margin-top:32px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px">
+          <h2 id="formTitle">Novo produto</h2>
+          <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:20px">
+            <!-- CONFIG: Em produção este formulário envia para API POST/PUT /api/products
+                 Campos de imagem e ZIP devem ir para storage privado (S3, etc.) -->
+          </p>
+          <div class="form-group"><label>Nome</label><input type="text" id="pName"></div>
+          <div class="form-group"><label>Descrição curta</label><input type="text" id="pShort"></div>
+          <div class="form-group"><label>Descrição completa</label><textarea id="pDesc" rows="3"></textarea></div>
+          <div class="form-group"><label>Categoria</label>
+            <select id="pCat"></select>
+          </div>
+          <div class="form-group"><label>Preço (R$)</label><input type="number" id="pPrice" step="0.01"></div>
+          <div class="form-group"><label>Preço promocional (opcional)</label><input type="number" id="pPromo" step="0.01"></div>
+          <div class="form-group"><label>Nível</label>
+            <select id="pLevel">
+              <option>Iniciante</option>
+              <option>Intermediário</option>
+              <option>Avançado</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Badge</label>
+            <select id="pBadge">
+              <option value="">Nenhum</option>
+              <option value="mais-vendido">Mais vendido</option>
+              <option value="novo">Novo</option>
+              <option value="oferta">Oferta</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Arquivo ZIP (upload)</label><input type="file" id="pZip" accept=".zip"></div>
+          <div class="form-group"><label>Imagem de capa</label><input type="file" id="pImage" accept="image/*"></div>
+          <div style="display:flex;gap:12px;margin-top:20px">
+            <button class="btn btn-primary" id="saveProduct">Salvar</button>
+            <button class="btn btn-outline" id="cancelProduct">Cancelar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders -->
+      <section id="section-orders" class="hidden">
+        <div class="admin-header"><h1>Pedidos</h1></div>
+        <table class="admin-table">
+          <thead><tr><th>ID</th><th>Data</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td>#1042</td><td>08/08/2026</td><td>ana@email.com</td><td>1</td><td>R$ 19,90</td><td style="color:var(--success)">Pago</td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+            <tr><td>#1041</td><td>07/08/2026</td><td>joao@email.com</td><td>2</td><td>R$ 34,80</td><td style="color:var(--success)">Pago</td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+            <tr><td>#1040</td><td>07/08/2026</td><td>maria@email.com</td><td>1</td><td>R$ 24,90</td><td style="color:var(--warning)">Pendente</td><td><button class="btn btn-sm btn-outline">Ver</button></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px;color:var(--text-dim);font-size:0.85rem">
+          <!-- CONFIG: Listar pedidos reais via GET /api/orders. Status atualizado por webhook de pagamento. -->
+        </p>
+      </section>
+
+      <!-- Customers -->
+      <section id="section-customers" class="hidden">
+        <div class="admin-header"><h1>Clientes</h1></div>
+        <table class="admin-table">
+          <thead><tr><th>E-mail</th><th>Nome</th><th>Pedidos</th><th>Total gasto</th><th>Cadastro</th></tr></thead>
+          <tbody>
+            <tr><td>ana@email.com</td><td>Ana Silva</td><td>3</td><td>R$ 64,70</td><td>12/07/2026</td></tr>
+            <tr><td>joao@email.com</td><td>João Santos</td><td>1</td><td>R$ 34,80</td><td>20/07/2026</td></tr>
+            <tr><td>maria@email.com</td><td>Maria Costa</td><td>2</td><td>R$ 44,80</td><td>01/08/2026</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Coupons -->
+      <section id="section-coupons" class="hidden">
+        <div class="admin-header">
+          <h1>Cupons</h1>
+          <button class="btn btn-primary" id="btnAddCoupon">+ Novo cupom</button>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Código</th><th>Desconto</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td>CODIGO10</td><td>10%</td><td>Percentual</td><td style="color:var(--success)">Ativo</td><td><button class="btn btn-sm btn-outline">Editar</button></td></tr>
+            <tr><td>PRIMEIRA20</td><td>20%</td><td>Percentual</td><td style="color:var(--success)">Ativo</td><td><button class="btn btn-sm btn-outline">Editar</button></td></tr>
+            <tr><td>DEV15</td><td>R$ 15</td><td>Fixo</td><td style="color:var(--success)">Ativo</td><td><button class="btn btn-sm btn-outline">Editar</button></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px;color:var(--text-dim);font-size:0.85rem">
+          <!-- CONFIG: CRUD de cupons via API. Validação no checkout. -->
+        </p>
+      </section>
+
+      <!-- Settings -->
+      <section id="section-settings" class="hidden">
+        <div class="admin-header"><h1>Configurações</h1></div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;max-width:560px">
+          <h3 style="margin-bottom:16px">Dados da loja</h3>
+          <div class="form-group"><label>Nome da loja</label><input type="text" value="Código na Prática Store"></div>
+          <div class="form-group"><label>E-mail de contato</label><input type="email" value="contato@codigonapratica.store"></div>
+          <div class="form-group"><label>WhatsApp</label><input type="text" value="+55 (00) 00000-0000"></div>
+          <h3 style="margin:24px 0 16px">Pagamentos</h3>
+          <div class="form-group"><label>Mercado Pago Access Token</label><input type="password" placeholder="APP_USR-..."></div>
+          <div class="form-group"><label>Stripe Secret Key</label><input type="password" placeholder="sk_live_..."></div>
+          <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:20px">
+            <!-- CONFIG: Nunca exponha chaves secretas no frontend. Use apenas no backend. -->
+          </p>
+          <button class="btn btn-primary">Salvar configurações</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/products-data.js"></script>
+  <script>
+    // Auth simulada
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // CONFIG: POST /api/admin/login → JWT
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      loadProductsTable();
+      document.getElementById('dashProducts').textContent = PRODUCTS.length;
+    });
+
+    document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('adminApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    });
+
+    // Navigation
+    document.querySelectorAll('.admin-nav a[data-section]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+        document.getElementById('section-' + link.dataset.section)?.classList.remove('hidden');
+      });
+    });
+
+    function loadProductsTable() {
+      const tbody = document.querySelector('#productsTable tbody');
+      if (!tbody) return;
+      tbody.innerHTML = PRODUCTS.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.name}</td>
+          <td>${getCategoryName(p.category)}</td>
+          <td>${formatPrice(p.price)}</td>
+          <td>${p.promoPrice ? formatPrice(p.promoPrice) : '—'}</td>
+          <td>${p.badge || '—'}</td>
+          <td>
+            <button class="btn btn-sm btn-outline" onclick="alert('Editar produto #${p.id}\\n\\nEm produção: GET/PUT /api/products/${p.id}')">Editar</button>
+            <button class="btn btn-sm btn-outline" style="color:var(--danger)" onclick="alert('Excluir produto #${p.id}\\n\\nEm produção: DELETE /api/products/${p.id}')">Excluir</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Product form
+    const form = document.getElementById('productForm');
+    document.getElementById('btnAddProduct')?.addEventListener('click', () => {
+      form.classList.remove('hidden');
+      document.getElementById('formTitle').textContent = 'Novo produto';
+      const sel = document.getElementById('pCat');
+      sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    });
+    document.getElementById('cancelProduct')?.addEventListener('click', () => form.classList.add('hidden'));
+    document.getElementById('saveProduct')?.addEventListener('click', () => {
+      alert('Produto salvo (simulação)!\n\nEm produção: envia FormData para POST /api/products com imagem e ZIP em storage privado.');
+      form.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

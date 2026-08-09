@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Código na Prática Store</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">💻</span>
+        <div class="logo-text"><strong>Código na Prática</strong></div>
+      </a>
+      <div class="header-actions">
+        <a href="carrinho.html" class="cart-btn">🛒 <span class="cart-count" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="container">
+      <form class="checkout-form" id="checkoutForm">
+        <h2>Finalizar compra</h2>
+        <p style="color:var(--text-muted);margin-bottom:24px">Total a pagar: <strong id="checkoutTotal" style="color:var(--accent);font-size:1.3rem">R$ 0,00</strong></p>
+
+        <div class="form-group">
+          <label for="name">Nome completo</label>
+          <input type="text" id="name" name="name" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail (para receber o download)</label>
+          <input type="email" id="email" name="email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="cpf">CPF (opcional para NF)</label>
+          <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00">
+        </div>
+
+        <div class="payment-note">
+          🔒 <strong>Pagamento seguro</strong><br>
+          Você será redirecionado para o ambiente seguro do Mercado Pago / Stripe.<br>
+          Não armazenamos dados de cartão neste site.<br><br>
+          <!-- CONFIG: Integrar SDK do Mercado Pago ou Stripe aqui -->
+          <!-- Exemplo: criar preferência no backend e redirecionar para init_point -->
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Pagar agora</button>
+        <a href="carrinho.html" class="btn btn-outline btn-block mt-20">Voltar ao carrinho</a>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', renderCheckout);
+  </script>
+</body>
+</html>
